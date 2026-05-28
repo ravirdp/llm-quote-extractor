@@ -1,0 +1,49 @@
+{
+  "name": "llm-quote-extractor",
+  "version": "0.1.0",
+  "description": "Parse any AI response (ChatGPT, Claude, Gemini, Perplexity, AIO) for brand mentions, cited URLs, ranked recommendations, and platform fingerprint. Pure CPU regex, no LLM call.",
+  "keywords": [
+    "ai-search",
+    "llm",
+    "brand-monitoring",
+    "chatgpt",
+    "claude",
+    "gemini",
+    "perplexity",
+    "ai-overview",
+    "geo",
+    "aeo",
+    "citation-tracking"
+  ],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --import tsx --test test/*.test.ts",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ravirdp/llm-quote-extractor.git"
+  },
+  "author": "Ravi Pillai <ravirdp@gmail.com> (https://rikuq.com)",
+  "license": "MIT",
+  "homepage": "https://github.com/ravirdp/llm-quote-extractor#readme",
+  "bugs": {
+    "url": "https://github.com/ravirdp/llm-quote-extractor/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.5.0"
+  }
+}
