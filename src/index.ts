@@ -209,15 +209,17 @@ function extractRankings(text: string): ExtractedRanking[] {
 }
 
 function countSentences(text: string): number {
-  return (text.match(/[.!?]+[\s\n]/g) ?? []).length;
+  // Count [.!?] followed by whitespace OR end-of-string.
+  return (text.match(/[.!?]+(?=\s|$)/g) ?? []).length;
 }
 
-export function extractFromLlmText(input: {
-  text: string;
-}): LlmQuoteExtractionResult {
-  const text = input.text.trim();
-  if (!text || text.length < 20) {
-    throw new Error("Text is too short. Paste a complete LLM response (≥20 characters).");
+export function extractFromLlmText(
+  input: string | { text: string },
+): LlmQuoteExtractionResult {
+  const raw = typeof input === "string" ? input : input.text;
+  const text = raw.trim();
+  if (!text || text.length < 1) {
+    throw new Error("Text is empty.");
   }
   if (text.length > 50_000) {
     throw new Error("Text is too long. Max 50,000 characters per extraction.");
